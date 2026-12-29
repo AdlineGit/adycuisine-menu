@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore AdyCuisine's catering menu and connect to order." />
+  <title>AdyCuisine — Catering Menu</title>
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --card: #ffffff;
+      --ink: #1f1a17;
+      --muted: #6b5e56;
+      --accent: #7a1338;
+      --border: #e8dfd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0; color: var(--accent); font-size: 2rem; letter-spacing: 0.02em; }
+    header p { margin: 6px 0 0; color: var(--muted); font-style: italic; }
+    .services-banner, .toolbar, main, footer { max-width: 960px; margin-left: auto; margin-right: auto; }
+    .services-banner {
+      margin-top: 16px;
+      padding: 12px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .services-banner strong, .section h2, footer h2 { color: var(--accent); }
+    .toolbar {
+      margin-top: 16px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters, .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input { font: inherit; border-radius: 8px; border: 1px solid var(--border); }
+    .filters button {
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    input[type="search"] { padding: 8px 12px; min-width: 210px; background: var(--card); }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #c36b8c; outline-offset: 2px; }
+    main { margin-top: 18px; margin-bottom: 32px; padding: 0 16px; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #f2ece7; }
+    th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td.price, th.price { text-align: right; white-space: nowrap; width: 110px; }
+    .empty-state { color: var(--muted); text-align: center; padding: 24px 8px; }
+    footer {
+      margin-bottom: 48px;
+      padding: 22px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    footer h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    footer p { margin: 8px 0; }
+    .tagline-bottom {
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .contact-links a {
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: var(--bg);
+      font-weight: 500;
+    }
+    .contact-links a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (max-width: 540px) {
+      .toolbar { align-items: stretch; }
+      .filters, .controls { width: 100%; }
+      .controls input { width: 100%; }
+      .filters button { flex: 1 1 auto; }
+      .section { padding: 12px; overflow-x: auto; }
+      th, td { padding: 8px 5px; }
+      td.price, th.price { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AdyCuisine</h1>
+    <p>Where food speaks with your palate.</p>
+  </header>
+
+  <div class="services-banner">
+    <strong>Our Services Include:</strong> Corporate events • Birthday parties • Weddings • Showers • Cocktail parties • Anniversaries • Special events &amp; more
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" id="filters" aria-label="Menu categories"></div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search dishes..." aria-label="Search dishes" />
+    </div>
+  </div>
+
+  <main id="menu" aria-live="polite"></main>
+
+  <footer>
+    <h2>Order &amp; Connect with AdyCuisine</h2>
+    <p>Call or text <a href="tel:+14072349196">407 234 9196</a> · Email <a href="mailto:adycuisine@gmail.com?subject=AdyCuisine%20Catering%20Inquiry">adycuisine@gmail.com</a></p>
+    <nav class="contact-links" aria-label="Contact AdyCuisine">
+      <a class="primary" href="tel:+14072349196">Call: 407 234 9196</a>
+      <a href="sms:+14072349196">Text: 407 234 9196</a>
+      <a href="mailto:adycuisine@gmail.com?subject=AdyCuisine%20Catering%20Inquiry">Email AdyCuisine</a>
+      <a href="https://www.instagram.com/adycuisine/" target="_blank" rel="noopener noreferrer">Instagram: @adycuisine</a>
+      <a href="https://www.tiktok.com/@adycuisine" target="_blank" rel="noopener noreferrer">TikTok: @adycuisine</a>
+    </nav>
+    <p class="tagline-bottom">Delicious High-Quality Cuisine</p>
+  </footer>
+
+  <script>
+    const MENU_DATA = [
+      {
+        category: "Soups / Stews",
+        col1: "Full Pan",
+        col2: "Half Pan",
+        items: [
+          ["Afang soup", "$350", "$180"],
+          ["Assorted pepper soup", "$300", "$160"],
+          ["Bitter leaf soup", "$300", "$160"],
+          ["Eforiro", "$320", "$170"],
+          ["Fisherman soup", "$360", "$180"],
+          ["Vegetable soup", "$320", "$170"],
+          ["Goat Pepper soup", "$310", "$160"],
+          ["Egusi soup", "$300", "$160"],
+          ["Nsala-White soup", "$300", "$160"],
+          ["Okro soup", "$300", "$160"],
+          ["Oha soup", "$300", "$160"],
+          ["Ogbono soup", "$290", "$150"],
+          ["Ofe akwu-banga stew", "$280", "$150"],
+          ["Ayamase stew assorted", "$300", "$160"],
+          ["Buka stew assorted", "$300", "$150"],
+          ["Goat Red stew", "$330", "$170"],
+          ["Beef Red stew", "$300", "$150"],
+          ["Red stew assorted", "$290", "$150"],
+          ["Sauce stew", "$260", "$140"],
+          ["Tilapia Pepper soup", "$300", "$160"],
+          ["Ofada stew", "$300", "$160"]
+        ]
+      },
+      {
+        category: "Proteins",
+        col1: "Full Pan",
+        col2: "Half Pan",
+        items: [
+          ["Peppered Turkey", "$200", "$90"],
+          ["Peppered Chicken (hen)", "$230", "$120"],
+          ["Peppered Chicken", "$165", "$80"],
+          ["Goat Asun", "$350", "$180"],
+          ["Peppered Beef", "$300", "$155"],
+          ["Peppered Goat", "$350", "$180"],
+          ["Peppered Combo meat", "$300", "$160"],
+          ["Peppered Tilapia fish", "$300", "$160"],
+          ["Peppered whiting fish", "$280", "$140"],
+          ["Peppered Croaker fish", "$350", "$180"],
+          ["Peppered Snapper fish", "$330", "$170"],
+          ["Peppered Chicken wings", "$280", "$150"],
+          ["Peppered Snail", "$380", "$200"],
+          ["Peppered Ponmo (Cow skin)", "$380", "$185"]
+        ]
+      },
+      {
+        category: "Main Dish",
+        col1: "Full Pan",
+        col2: "Half Pan",
+        items: [
+          ["Smoky Jollof Rice", "$150", "$80"],
+          ["Fried Rice", "$180", "$110"],
+          ["Coconut Rice", "$150", "$80"],
+          ["Ady Special Fried Rice", "$200", "$100"],
+          ["Stir fry Spaghetti", "$180", "$100"],
+          ["Jollof Spaghetti", "$150", "$80"],
+          ["Yam Porridge", "$250", "$140"],
+          ["White Rice", "$50", "$30"],
+          ["Cooler of Jollof Rice", "$350", "—"],
+          ["Cooler of Fried Rice", "$380", "—"],
+          ["Creamy Pasta", "$180", "$105"],
+          ["Asun Jollof Rice", "$200", "$120"],
+          ["Porridge Beans", "$160", "$80"],
+          ["Moi-moi", "$5", "each"],
+          ["Fufu", "$4", "each"],
+          ["Penny Pasta (chicken or Beef)", "$180", "$90"]
+        ]
+      },
+      {
+        category: "Special Delicacy",
+        col1: "Full Pan",
+        col2: "Half Pan",
+        items: [
+          ["Abacha", "$260", "$160"],
+          ["Nkwobi", "$250", "$150"],
+          ["Goat Head", "$380", "$200"],
+          ["Cow leg Asun", "$220", "$120"],
+          ["Peppered Gizzard", "$210", "$100"],
+          ["Ugba and stock fish", "$360", "$220"],
+          ["Gizzard and plantain", "$200", "$100"],
+          ["Suya", "$10", "3 sticks"],
+          ["Bole and Mackerel fish", "$200", "$90"],
+          ["Okpa", "$300", "$150"],
+          ["Bread fruit (Ukwa)", "$400", "$200"],
+          ["Akara", "$140", "$70"]
+        ]
+      },
+      {
+        category: "Small Chops / Pastries",
+        col1: "Full Pan",
+        col2: "Half Pan",
+        items: [
+          ["Meat Pie ($5 each)", "$180", "$100"],
+          ["Spring Roll ($4 each)", "$170", "$80"],
+          ["Samosa", "$230", "$110"],
+          ["Fish Pie ($6 each)", "$180", "$100"],
+          ["Eggrolls ($6 each)", "$220", "$110"],
+          ["Puff-puff", "$135", "$70"],
+          ["Buns", "$150", "$90"],
+          ["Chin-chin", "$230", "$100"],
+          ["Plantain", "$150", "$90"],
+          ["Sausage roll", "$180", "$90"],
+          ["Fish Roll", "$185", "$95"],
+          ["Nigerian style salad", "$160", "$80"],
+          ["Mixed fruit", "$150", "$80"]
+        ]
+      }
+    ];
+
+    let activeCategory = "All";
+    const filtersEl = document.getElementById("filters");
+    const menuEl = document.getElementById("menu");
+    const searchEl = document.getElementById("search");
+
+    function renderFilters() {
+      const categories = ["All", ...MENU_DATA.map(section => section.category)];
+      filtersEl.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = category;
+        button.className = category === activeCategory ? "active" : "";
+        button.setAttribute("aria-pressed", String(category === activeCategory));
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          renderFilters();
+          renderMenu();
+        });
+        filtersEl.appendChild(button);
+      });
+    }
+
+    function renderMenu() {
+      const query = searchEl.value.trim().toLowerCase();
+      menuEl.replaceChildren();
+      let visibleSections = 0;
+      MENU_DATA.forEach(section => {
+        if (activeCategory !== "All" && section.category !== activeCategory) return;
+        const items = section.items.filter(([name]) => name.toLowerCase().includes(query));
+        if (!items.length) return;
+
+        const card = document.createElement("section");
+        card.className = "section";
+        const heading = document.createElement("h2");
+        heading.textContent = section.category;
+        card.appendChild(heading);
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        ["Dish", section.col1, section.col2].forEach((label, index) => {
+          const th = document.createElement("th");
+          th.textContent = label;
+          if (index > 0) th.className = "price";
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        items.forEach(([name, fullPan, halfPan]) => {
+          const row = document.createElement("tr");
+          [name, fullPan, halfPan].forEach((value, index) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            if (index > 0) cell.className = "price";
+            row.appendChild(cell);
+          });
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        card.appendChild(table);
+        menuEl.appendChild(card);
+        visibleSections += 1;
+      });
+      if (!visibleSections) {
+        const message = document.createElement("p");
+        message.className = "empty-state";
+        message.textContent = "No dishes match your search.";
+        menuEl.appendChild(message);
+      }
+    }
+
+    searchEl.addEventListener("input", renderMenu);
+    renderFilters();
+    renderMenu();
+  </script>
+</body>
+</html>
